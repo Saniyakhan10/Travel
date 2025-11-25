@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SoulTravel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background-color: #FFFFFF;
+            font-family: 'Poppins', sans-serif;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeUp .7s ease forwards;
+            overflow-y: hidden;
+            overflow-x: hidden;
+        }
+        
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-evenly;
+            gap: 3px;
+            align-items: center;
+            position: relative;
+            top: 2rem;
+        }
+        
+        .parent1 {
+            color: #333333;
+            font-size: 1.7rem;
+            font-weight: 800;
+        }
+        
+        .parent2 a {
+            text-decoration: none;
+            padding: 15px;
+            color: #333333;
+            font-size: 0.9rem;
+            font-weight: 500;
+            position: relative;
+        }
+        
+        .parent2 a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 4px;
+            height: 4px;
+            width: 96%;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            background-color: #FF833E;
+        }
+        
+        .parent2 a:hover::after {
+            opacity: 0.8;
+        }
+        
+        .parent3 {
+            display: flex;
+            gap: 15px;
+            color: #333333;
+            cursor: pointer;
+        }
+        
+        .parent3 p:hover {
+            color: #FF933E;
+            transition: 0.3s ease-in;
+        }
+        
+        .parent3 button {
+            background-color: #FF833E;
+            padding: 12px 23px;
+            border-radius: 10%;
+            border: none;
+            position: relative;
+            bottom: 8px;
+            color: white;
+            cursor: pointer;
+        }
+        
+        .parent3 button:hover {
+            background-color: #DB6F35;
+        }
+        
+        .parent4 {
+            display: flex;
+            width: 100%;
+        }
+        
+        .parent5 {
+            width: 50%;
+            position: relative;
+            top: 7rem;
+            left: 10rem;
+            max-width: 40%;
+        }
+        
+        .parent5 h1 {
+            font-size: 5rem;
+            line-height: 5.5rem;
+            font-family: "Bebas Neue", sans-serif;
+            color: #333333;
+            font-weight: 500;
+        }
+        
+        .parent5 #p1 {
+            position: relative;
+            top: 13px;
+            font-weight: 400;
+            font-size: 0.9rem;
+            line-height: 25px;
+        }
+        
+        .parent5 .child {
+            position: relative;
+            top: 2.9rem;
+            display: flex;
+            gap: 3rem;
+            background-color: #ffffff;
+            padding: 22px;
+            border-radius: 1.7rem;
+            box-shadow: 3px 2px 10px rgb(199, 193, 193);
+            width: 93%;
+            border: none;
+        }
+        
+        .parent5 #p2 {
+            position: relative;
+            top: 5.5rem;
+            color: #78746A;
+            font-size: 0.8rem;
+        }
+        
+        .child p {
+            color: #78746A;
+            font-size: 0.9rem;
+        }
+        
+        .child h3 {
+            position: relative;
+            right: 5px;
+            top: 0.3rem;
+            font-size: 1rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        
+        .child h3 i {
+            color: #FF833E;
+        }
+        
+        .child button {
+            background-color: #FF833E;
+            padding: 15px 30px;
+            border-radius: 10px;
+            border: none;
+            position: relative;
+            top: 3px;
+            color: white;
+            cursor: pointer;
+        }
+        
+        .child button:hover {
+            background-color: #DB6F35;
+        }
+        
+        .parent6 {
+            width: 50%;
+            position: relative;
+        }
+        
+        .parent6 img {
+            position: absolute;
+            left: 14rem;
+            top: 6.8rem;
+            z-index: 2;
+        }
+        
+        .parent6::after {
+            content: "";
+            position: absolute;
+            top: 30%;
+            left: 30%;
+            z-index: -1;
+            width: 500px;
+            height: 490px;
+            background-color: #FFBB7F;
+            border-radius: 50%;
+        }
+        
+        .parent6::after {
+            background-image: url(map2-removebg-preview.png);
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: contain;
+            background-size: 120%;
+        }
+        
+        .parent6 .div1,
+        .div2,
+        .div3,
+        .div4 {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: showBox 0.6s forwards ease-out;
+        }
+        
+        .parent6 .div1 {
+            background-color: #FFFFFF;
+            display: flex;
+            width: 23%;
+            align-items: center;
+            gap: 10px;
+            position: relative;
+            top: 14.7rem;
+            left: 7rem;
+            font-weight: 500;
+            z-index: 4;
+            padding: 16px 15px;
+            font-size: 0.9rem;
+            border-radius: 0.4rem;
+            box-shadow: 3px 2px 10px rgb(199, 193, 193);
+            animation-delay: 0s;
+        }
+        
+        .parent6 .div2 {
+            background-color: #FFFFFF;
+            display: flex;
+            width: 22%;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+            position: relative;
+            top: 24rem;
+            left: 13rem;
+            z-index: 4;
+            padding: 16px 15px;
+            font-size: 0.9rem;
+            border-radius: 0.4rem;
+            box-shadow: 3px 2px 10px rgb(125, 115, 115);
+            animation-delay: 1s;
+        }
+        
+        .parent6 .div3 {
+            background-color: #FFFFFF;
+            display: flex;
+            width: 22%;
+            font-weight: 500;
+            align-items: center;
+            gap: 10px;
+            position: relative;
+            top: 1.8rem;
+            left: 33rem;
+            z-index: 4;
+            padding: 16px 15px;
+            font-size: 0.9rem;
+            border-radius: 0.4rem;
+            box-shadow: 3px 2px 10px rgb(199, 193, 193);
+            animation-delay: 0.5s;
+        }
+        
+        .parent6 .div4 {
+            background-color: #FFFFFF;
+            display: flex;
+            width: 20%;
+            font-weight: 500;
+            align-items: center;
+            gap: 10px;
+            position: relative;
+            top: 19.5rem;
+            left: 36rem;
+            z-index: 4;
+            padding: 16px 15px;
+            font-size: 0.9rem;
+            border-radius: 0.4rem;
+            box-shadow: 3px 2px 10px rgb(151, 143, 143);
+            animation-delay: 1.5s;
+        }
+        
+        .parent6 i {
+            color: #FF9052;
+            font-size: 1.2rem;
+        }
+        
+        @keyframes showBox {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .fadeIn {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeUp 0.8s forwards ease-out;
+        }
+        
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <div class="parent1">SOUL<span style="color: #FF833E;">TRAVEL</span>
+        </div>
+        <div class="parent2">
+            <a href="#">Destination</a>
+            <a href="#">Package</a>
+            <a href="#">Blog</a>
+            <a href="#">About Us</a>
+            <a href="#">Contact</a>
+
+        </div>
+        <div class="parent3">
+            <p>Sign Up </p><button>Sign In</button></div>
+    </nav>
+    <div class="parent4">
+        <div class="parent5">
+            <h1>LET'S GO!
+                <br>
+                <SPAN style="color: #FF833E;">TECHNO SKILL</SPAN> IS <br> WAITING FOR YOU
+            </h1>
+            <P id="p1">Embark on Your Journey Today and Discover Uncharted Wonders Around the World - Your Adventure Awaits with Exciting Experiences, Unforgettable Memories, and Endless Opportunities</P>
+            <div class="child">
+                <div>
+                    <p>Destination</p>
+                    <h3><i class="fa-solid fa-location-dot"></i>Balaghat, India</h3>
+                </div>
+                <div>
+                    <p>Destination</p>
+                    <h3> <i class="fa-solid fa-calendar-days"></i> 09 April 2025</h3>
+                </div>
+                <div><button>Search</button></div>
+            </div>
+            <p id="p2">Copyright © 2024 Techno Soft. All rights reserved.</p>
+        </div>
+        <div class="parent6"><img src="imgi_1_header-removebg-preview.png" alt="">
+
+            <div class="div1"><i class="fa-solid fa-bed"></i> Hotel Booking</div>
+            <div class="div2"><i class="fa-solid fa-calendar-days"></i> Local Events</div>
+            <div class="div3"><i class="fa-solid fa-plane-departure"></i> Flight Tickets</div>
+            <div class="div4"><i class="fa-solid fa-user-group"></i> Tour Guide</div>
+        </div>
+    </div>
+
+</body>
+
+</html>
